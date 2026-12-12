@@ -1713,3 +1713,8 @@ no motive layer to mirror.
   asked for, flaws named; recorded as rejected for publication.
 - Time: about 70 minutes for a "quick" request; the sampler should have come after the first failed evolve round, not the
   fourth.
+
+## 12 Dec 2026 - Preventive Novotny for O. Comay's quick tourney (project thread)
+Read P. Einat's mail (theme: set A? b!, try takes b c!, key closes b and c, threat A). Found 1b3r2/8/2N5/7N/2K1k1P1/4P3/4R1PB/8
+1.Bf4! with a scratch annealer (theme conditions scored directly); gate fails it as single phase because it cannot
+see the thematic try. Notes in themes/references/novotny.md. Cards paz-preventive-novotny-v1/v2.

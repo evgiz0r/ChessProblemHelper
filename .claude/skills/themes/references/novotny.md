@@ -56,3 +56,14 @@ masked by Bd4, which must keep protecting d4. 11 bishop tries: 1.Bb2?/Ba1? Rxb4!
 lands on the bishop's line to d4), 1.Bc3?/Bb6? (on the mating square), 1.Be3?/Bf2?/Bg1? Re3!, 1.Bh8?/Bg7?/Bf6? Sf6!.
 The second layer came from changing the key (unmasking, a white correction), not the mechanism. No Novotny sacrifice
 now: the crossing unit does not move.
+
+## Preventive Novotny (O. Comay's quick #2 tourney, Israel, Dec 2026)
+Set: White's check A fails only to a line move of black b (capture/interposition). Try: White takes or blocks b,
+threat A, refuted only by a line move of black c. Key: White closes b and c on their crossing, threat A; c's refutation
+is cut. Geometry found (12 Dec 2026, custom annealer scoring set/try/key conditions): Ke4, bBb8 (b, line to g3),
+bRf8 (c, f8-f3 guards g3), A = Sh5-g3, key Bh2-f4 (the key bishop slides along b's line from beyond g3), try 1.Bxb8? Rf3!.
+- v2 1b3r2/8/2N5/7N/2K1k1P1/4P3/4R1PB/8 (8+3): 1.Bf4! Rxf4 2.Sg3# (rook closes the bishop), Bxf4 2.exf4# (discovered
+  from Re2). wK must stay off the 4th rank east of f4 (Kg4 made 1...Rxf4+ a check: v1 1b3r2/8/6N1/2p4N/4k1K1/4P3/3RR2B/8).
+- Lesson: a block try on b's line next to b fails to bxblock (b keeps its line), so the try is the capture of b.
+  When the key piece cuts c's line, every white check that c's line stopped below X becomes a second threat (Sh1-f2
+  with Rf8-f2): pick the mating knight's origin so A is its only check on c's cut segment.
