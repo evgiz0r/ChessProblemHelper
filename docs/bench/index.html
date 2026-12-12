@@ -5,16 +5,19 @@
   --ground:#F3EFE6; --surface:#FBF9F4; --ink:#1E1B17; --muted:#6B6257; --line:#D9D1C2;
   --sq-light:#EAE0C8; --sq-dark:#B39B72; --accent:#1F6F8B; --accent-ink:#FFFFFF; --accent-soft:#D6E7ED;
   --danger:#B4432F; --good:#3B7A3A; --warn:#9A6B12;
-  --sel:#E3B23C; --piece-w:#FFFFFF; --piece-b:#1A1714;
+  --sel:#E3B23C; --piece-w:#FFFFFF; --piece-b:#1A1714; --halo-b:0 0 1px #fff;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --ground:#1B1915; --surface:#24211B; --ink:#EDE7DA; --muted:#A99F90; --line:#3A362E;
-  --sq-light:#C9B58F; --sq-dark:#7E6849; --accent:#63B3CF; --accent-ink:#0F1A1F; --accent-soft:#233A44;
+  /* dark mode (E. Bourd, 12 Dec 2026: "i cant see the black pieces"): lighter squares and a white halo on Black */
+  --halo-b:0 0 1px #fff,0 0 2px #fff,0 0 3px rgba(255,255,255,.6);
+  --sq-light:#D8C59D; --sq-dark:#A08660; --accent:#63B3CF; --accent-ink:#0F1A1F; --accent-soft:#233A44;
   --danger:#E07A66; --good:#7FBF7A; --warn:#D9A441; --sel:#F0C35A;
 }}
 :root[data-theme="dark"]{
   --ground:#1B1915; --surface:#24211B; --ink:#EDE7DA; --muted:#A99F90; --line:#3A362E;
-  --sq-light:#C9B58F; --sq-dark:#7E6849; --accent:#63B3CF; --accent-ink:#0F1A1F; --accent-soft:#233A44;
+  --halo-b:0 0 1px #fff,0 0 2px #fff,0 0 3px rgba(255,255,255,.6);
+  --sq-light:#D8C59D; --sq-dark:#A08660; --accent:#63B3CF; --accent-ink:#0F1A1F; --accent-soft:#233A44;
   --danger:#E07A66; --good:#7FBF7A; --warn:#D9A441; --sel:#F0C35A;
 }
 *{box-sizing:border-box}
@@ -36,18 +39,19 @@ h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:26px;margin:0;
 .sq.sel{box-shadow:inset 0 0 0 4px var(--sel);filter:brightness(1.08)}
 .sq.over{box-shadow:inset 0 0 0 3px var(--accent)}
 .ghost{position:fixed;pointer-events:none;z-index:50;font-size:34px;line-height:1;transform:translate(-50%,-50%);font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols2","Apple Symbols",sans-serif;opacity:.9}
-.ghost.w{color:var(--piece-w);text-shadow:0 0 1px #000,0 0 2px #000,0 1px 1px #000}.ghost.b{color:var(--piece-b);text-shadow:0 0 1px #fff}
+.ghost.w{color:var(--piece-w);text-shadow:0 0 1px #000,0 0 2px #000,0 1px 1px #000}.ghost.b{color:var(--piece-b);text-shadow:var(--halo-b)}
 .selinfo{font-size:13px;margin-top:6px;min-height:18px;color:var(--ink)}.selinfo b{color:var(--accent)}
 .sq.last{box-shadow:inset 0 0 0 3px var(--accent)}
 .sq .p{font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols2","Apple Symbols",sans-serif}
 .sq .p.w{color:var(--piece-w);text-shadow:0 0 1px #000,0 0 2px #000,0 1px 1px #000}
-.sq .p.b{color:var(--piece-b);text-shadow:0 0 1px #fff}
+.sq .p.b{color:var(--piece-b);text-shadow:var(--halo-b)}
 .sq .coord{position:absolute;font-size:9px;font-family:"JetBrains Mono",monospace;color:var(--muted);opacity:.8}
 .sq .coord.f{right:2px;bottom:1px}.sq .coord.r{left:2px;top:1px}
 .palette{touch-action:none;display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;max-width:400px}
 .palette button{width:38px;height:38px;font-size:24px;line-height:1;border:1px solid var(--line);background:var(--ground);border-radius:4px;cursor:pointer;color:var(--ink);font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols2","Apple Symbols",sans-serif}
-.palette button.w{color:var(--piece-w);text-shadow:0 0 1px #000,0 0 2px #000}
+.palette button.w{color:var(--piece-w);text-shadow:0 0 1px #000,0 0 2px #000,0 1px 1px #000}
 .palette button.b{color:var(--piece-b)}
+.palette button.w,.palette button.b{background:var(--sq-light)}
 .palette button.on{outline:3px solid var(--sel);outline-offset:-1px}
 .palette button.tool{font-family:"Source Sans 3",sans-serif;font-size:13px;width:auto;padding:0 10px}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-width:400px}
@@ -181,7 +185,8 @@ Post-key: the diagram is the position after the key, Black to move; you get the 
 <script src="../analysis.js"></script>
 <script>
 (function(){
-  const GLYPH = {K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+  // U+FE0E: text presentation, so no phone draws a piece as a colour emoji that ignores the piece colours
+  const GLYPH = Object.fromEntries(Object.entries({K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}).map(([k, v]) => [k, v + '\uFE0E']));
   const FILES = 'abcdefgh';
   const START = '8/3r4/8/8/1R1Pk3/8/8/6b1';
   let session = Date.now().toString(36);
